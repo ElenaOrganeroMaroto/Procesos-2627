@@ -430,6 +430,11 @@ class Datos {
   // — Códigos OAuth de un solo uso —
 
   guardarCodigoOAuth(codigo, registro) {
+    // Limpieza perezosa: los códigos que nadie canjea no se quedan en memoria
+    const ahora = Date.now();
+    for (const [c, r] of this.codigosOAuth) {
+      if (r.expira < ahora) this.codigosOAuth.delete(c);
+    }
     this.codigosOAuth.set(codigo, registro);
   }
 
